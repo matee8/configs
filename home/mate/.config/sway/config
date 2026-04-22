@@ -33,7 +33,6 @@ set $right l
 set $term foot
 set $browser firefox
 set $application_launcher fuzzel
-set $signal signal-desktop
 
 output * bg /home/mate/Pictures/wallpapers/tree.jpg fill
 
@@ -68,8 +67,6 @@ xwayland enable
 bindsym $mod+Return exec $term
 bindsym $mod+B exec $browser
 bindsym $mod+D exec $application_launcher
-bindsym $mod+S exec $signal
-bindsym $mod+M exec "makoctl mode | grep -q 'dnd' && makoctl mode -r dnd || makoctl mode -a dnd"
 
 bindsym $mod+q kill
 

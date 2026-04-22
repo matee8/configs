@@ -43,6 +43,7 @@ Personal system-wide and user-specific configuration files for Arch Linux.
 - **Shell Enhancements**: bash-completion, fzf, zoxide, tree
 - **System Monitoring**: btop, fastfetch
 - **pacman Utilities**: pacutils, pacman-contrib, reflector
+- **Multiplexer**: tmux
 
 
 ## Core Applications
@@ -50,6 +51,7 @@ Personal system-wide and user-specific configuration files for Arch Linux.
 - **Browser**: firefox
 - **File Management**: atool, unrar, zip, unzip, ntfs-3g, e2fsprogs, exfatprogs
 - **Screenshots/Clipboard**: grim, slurp, wl-clipboard
+- **Office suite**: libreoffice-fresh
 
 ## Gaming
 
@@ -63,6 +65,7 @@ Personal system-wide and user-specific configuration files for Arch Linux.
 - **Containerization**: docker, docker-compose
 - **Editor**: neovim, tree-sitter-cli
 - **Utilities**: aichat, man-db, man-pages
+- **Markdown Renderer**: glow
 
 ## Language Support
 
