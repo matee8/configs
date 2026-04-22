@@ -1,7 +1,7 @@
-MiniDeps.now(function()
-    require("mini.files").setup({
-        mappings = {
-            close = "<C-c>",
-        },
-    })
-end)
+vim.pack.add({'https://github.com/nvim-mini/mini.files'})
+
+require("mini.files").setup({
+    mappings = {
+        close = "<C-c>",
+    },
+})

@@ -1,0 +1,12 @@
+max-history=10
+on-button-right=dismiss
+font=Hack Nerd Font Bold 10
+background-color=#11111B
+text-color=#F5C2E7
+border-color=#F5C2E7
+border-size=3
+height=200
+outer-margin=2
+default-timeout=5000
+[mode=dnd]
+invisible=1

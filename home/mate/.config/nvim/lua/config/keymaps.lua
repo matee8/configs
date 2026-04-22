@@ -72,4 +72,4 @@ set_keymap("n", "<leader>tt", "<cmd>tab term<cr>", {
     silent = true,
 })
 
-vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
+set_keymap('t', '<Esc>', '<C-\\><C-n>')

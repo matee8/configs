@@ -28,5 +28,3 @@ export LESS='-R --use-color -Dd+r$Du+b$'
 
 source <(fzf --bash)
 eval "$(zoxide init bash --cmd cd)"
-
-fastfetch

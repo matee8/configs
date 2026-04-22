@@ -126,3 +126,7 @@ bar:
         content:
           - string: {text: "󰥔 ", <<: *primary_font}
           - string: {text: "{time}"}
+    - script:
+        path: /home/mate/.local/bin/yambar-mako
+        content:
+          - string: {text: "{mako_dnd}", <<: *primary_font}
