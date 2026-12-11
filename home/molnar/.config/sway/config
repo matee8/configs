@@ -34,7 +34,7 @@ set $term foot
 set $browser firefox
 set $application_launcher fuzzel
 
-output * bg /home/mate/Pictures/wallpapers/tree.jpg fill
+output * bg /home/molnar/Pictures/wallpapers/tree.jpg fill
 
 input * {
     repeat_delay 300

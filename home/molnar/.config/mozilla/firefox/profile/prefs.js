@@ -38,7 +38,7 @@ user_pref("browser.contentblocking.category", "strict");
 user_pref("browser.contextual-services.contextId", "ca9e5806-942c-44d5-91a4-e0d0124c944f");
 user_pref("browser.contextual-services.contextId.timestamp-in-seconds", 1774704870);
 user_pref("browser.discovery.enabled", false);
-user_pref("browser.download.lastDir", "/home/sof/Downloads");
+user_pref("browser.download.lastDir", "/home/molnar/Downloads");
 user_pref("browser.download.panel.shown", true);
 user_pref("browser.download.viewableInternally.typeWasRegistered.avif", true);
 user_pref("browser.download.viewableInternally.typeWasRegistered.webp", true);
