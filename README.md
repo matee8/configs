@@ -11,50 +11,52 @@ Personal system-wide and user-specific configuration files for Arch Linux.
 - [Setup commands](#setup-commands)
 - [Manual setup](#manual-setup)
 
+# Packages
+
+Packages marked *(AUR)* are not in the official repositories.
+
 ## System Core
 
-- **Kernel & Firmware**: linux, linux-firmware, amd-ucode
+- **Kernel & Firmware**: linux, linux-firmware, amd-ucode, sof-firmware, wireless-regdb, fwupd
 - **Base System**: base, base-devel, polkit, systemd-resolvconf, zram-generator
 
 ## Hardware Support
 
 - **Bluetooth**: bluez, bluez-utils
-- **Audio**: pipewire, wireplumber, sof-firmware
+- **Audio**: pipewire, pipewire-pulse, wireplumber
 - **Graphics**: mesa, lib32-mesa, vulkan-radeon
 - **Utilities**: brightnessctl
 
 ## Networking
 
 - **Core**: iwd
-- **Tools**: openssh, sshpass, wireguard-tools, lftp
+- **Tools**: openssh, sshpass, wireguard-tools, lftp, magic-wormhole
 
 ## Display & UI
 
-- **Compositor**: sway
-- **Tiling Script**: autotiling
-- **Compatibility**: xdg-desktop-portal, xdg-desktop-portal-wlr
+- **Compositor**: sway, autotiling
+- **Compatibility**: xorg-xwayland, qt6-wayland, xdg-desktop-portal, xdg-desktop-portal-wlr, xdg-utils
 - **Fonts**: ttf-hack-nerd, noto-fonts-emoji
-- **Visuals**: swaybg, yambar (AUR)
-- **Launcher**: fuzzel
+- **Visuals**: swaybg, yambar *(AUR)*
 
 ## Terminal
 
 - **Emulator**: foot
-- **Shell Enhancements**: bash-completion, fzf, zoxide, tree
-- **System Monitoring**: btop, fastfetch
+- **Shell Enhancements**: bash-completion, fzf, zoxide
+- **System Monitoring**: btop, fastfetch, hyfetch
 - **pacman Utilities**: pacutils, pacman-contrib, reflector
 - **Multiplexer**: tmux
-
 
 ## Core Applications
 
 - **Browser**: firefox
-- **File Management**: atool, unrar, zip, unzip, ntfs-3g, e2fsprogs, exfatprogs
+- **Media**: mpv, syncplay
+- **File Management**: atool, unrar, zip, unzip, ntfs-3g, e2fsprogs, exfatprogs, dosfstools
 - **Screenshots/Clipboard**: grim, slurp, wl-clipboard
-- **Office suite**: libreoffice-fresh
 
 ## Gaming
 
+- **Launchers**: steam, prismlauncher
 - **Compatibility**: wine, wine-mono, wine-gecko
 - **Optimization**: gamemode
 
@@ -64,17 +66,21 @@ Personal system-wide and user-specific configuration files for Arch Linux.
 - **Debugging/Profiling**: valgrind, gdb, perf
 - **Containerization**: docker, docker-compose
 - **Editor**: neovim, tree-sitter-cli
-- **Utilities**: aichat, man-db, man-pages
-- **Markdown Renderer**: glow
+- **AI Assistants**: claude-code *(AUR)*, openai-codex, aichat
+- **Utilities**: man-db, man-pages, sqlite
 
 ## Language Support
 
 - **C/C++**: clang
-- **JavaScript/TypeScript**: nodejs, npm, typescript-language-server, vscode-css-languageserver, vscode-html-languageserver
+- **Haskell**: ghcup-hs-bin *(AUR)*
+- **Java**: jdk-openjdk
+- **JavaScript**: nodejs
 - **Lua**: lua, stylua
-- **Python**: python, uv, pyright, jupyter-notebook
-- **Rust**: rustup
-- **LaTeX**: texlive, texlive-langeuropean, biber, texlab
+- **Python**: python, uv, pyright, jupyter-notebook, pyside6
+- **Rust**: rustup, cargo-llvm-cov, cargo-msrv
+- **LaTeX**: texlive (group), texlive-langeuropean, biber, texlab
+
+# Enabled services
 
 ## System Services (system level)
 
@@ -105,6 +111,7 @@ Personal system-wide and user-specific configuration files for Arch Linux.
 ### Audio
 
 - **pipewire.service** / **pipewire.socket** - Multimedia framework
+- **pipewire-pulse.socket** - PulseAudio compatibility
 - **wireplumber.service** - Session/policy manager for PipeWire
 
 ### Desktop Integration
@@ -124,7 +131,7 @@ passwd molnar
 ln -s ~/.config/mimeapps.list ~/.local/share/applications/mimeapps.list
 ```
 
-# Maual setup
+# Manual setup
 
 ## Firefox
 
