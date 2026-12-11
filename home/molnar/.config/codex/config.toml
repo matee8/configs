@@ -1,0 +1,28 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+
+[tui]
+screen_reader_detection_done = true
+session_picker_view = "comfortable"
+alternate_screen = "never"
+fullscreen_transcript = true
+raw_output_mode = false
+theme = "catppuccin-mocha"
+animations = true
+show_tooltips = false
+status_line = ["model-with-reasoning", "current-dir", "git-branch", "branch-changes", "five-hour-limit"]
+status_line_use_colors = true
+terminal_title = ["activity", "project-name"]
+
+[tui.model_availability_nux]
+gpt-6-astra = 4
+"gpt-6.1-sol" = 1
+
+[analytics]
+enabled = false
+
+[features]
+daemon_auto_start = false
+
+[notice]
+hide_rate_limit_model_nudge = true

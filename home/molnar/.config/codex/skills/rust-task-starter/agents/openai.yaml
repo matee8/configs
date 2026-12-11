@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rust Task Starter"
+  short_description: "Explore a Rust task and build its implementation plan"
+  default_prompt: "Use $rust-task-starter with this Jira task: <issue key, URL, or pasted task text>."

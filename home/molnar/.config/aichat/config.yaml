@@ -1,0 +1,8 @@
+# see https://github.com/sigoden/aichat/blob/main/config.example.yaml
+
+model: mistral:codestral-latest
+clients:
+- type: openai-compatible
+  name: mistral
+  api_base: https://api.mistral.ai/v1
+- type: gemini

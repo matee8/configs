@@ -1,0 +1,16 @@
+{
+  "model": "opus",
+  "spinnerTipsEnabled": false,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "theme": "dark",
+  "editorMode": "vim",
+  "autoContinueAtUsageLimit": false,
+  "remoteControlAtStartup": true,
+  "autoMemoryEnabled": false,
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true
+}
