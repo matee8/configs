@@ -30,7 +30,7 @@ Packages marked *(AUR)* are not in the official repositories.
 ## Networking
 
 - **Core**: iwd
-- **Tools**: openssh, sshpass, wireguard-tools, lftp, magic-wormhole
+- **Tools**: openssh, sshpass, lftp
 
 ## Display & UI
 
@@ -50,7 +50,6 @@ Packages marked *(AUR)* are not in the official repositories.
 ## Core Applications
 
 - **Browser**: firefox
-- **Media**: mpv, syncplay
 - **File Management**: atool, unrar, zip, unzip, ntfs-3g, e2fsprogs, exfatprogs, dosfstools
 - **Screenshots/Clipboard**: grim, slurp, wl-clipboard
 
@@ -76,7 +75,7 @@ Packages marked *(AUR)* are not in the official repositories.
 - **Java**: jdk-openjdk
 - **JavaScript**: nodejs
 - **Lua**: lua, stylua
-- **Python**: python, uv, pyright, jupyter-notebook, pyside6
+- **Python**: python, uv, pyright, jupyter-notebook
 - **Rust**: rustup, cargo-llvm-cov, cargo-msrv
 - **LaTeX**: texlive (group), texlive-langeuropean, biber, texlab
 
