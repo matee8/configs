@@ -80,6 +80,17 @@ Packages marked *(AUR)* are not in the official repositories.
 - **Rust**: rustup, cargo-llvm-cov, cargo-msrv
 - **LaTeX**: texlive (group), texlive-langeuropean, biber, texlab
 
+## Other package managers
+
+Installed outside pacman, into the user's home directory. Only explicitly
+installed packages are listed.
+
+- **opam**: ocaml-base-compiler 5.5.0, dune, ocaml-lsp-server, ocamlformat, utop
+- **ghcup**: ghc 9.10.3, cabal, hls
+- **rustup toolchains**: stable, nightly
+- **rustup components**: cargo, clippy, llvm-tools, rust-analyzer, rust-docs, rust-src, rust-std, rustc, rustfmt
+- **cargo install**: cargo-hack, cargo-minimal-versions, rust-code-analysis-cli
+
 # Enabled services
 
 ## System Services (system level)
