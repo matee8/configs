@@ -30,7 +30,7 @@ Packages marked *(AUR)* are not in the official repositories.
 ## Networking
 
 - **Core**: iwd
-- **Tools**: openssh, sshpass, lftp
+- **Tools**: openssh, sshpass
 
 ## Display & UI
 
