@@ -1,5 +1,5 @@
 return {
-    cmd = { "clangd", "--background-index" },
+    cmd = { "clangd", "--background-index", "--header-insertion=never" },
     root_markers = {
         ".clangd",
         ".clang-format",
@@ -10,16 +10,11 @@ return {
     flags = {
         debounce_text_changes = 20,
     },
-    capabilites = {
+    capabilities = {
         textDocument = {
             completion = {
                 editsNearCursor = true,
             },
         },
-        offsetEncoding = {
-            "utf-8",
-            "utf-16",
-        },
-        headerInsertion = "never",
     },
 }

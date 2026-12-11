@@ -1,9 +1,7 @@
 vim.lsp.enable({
     "clangd",
-    "css",
-    "html",
     "pyright",
     "rust-analyzer",
-    "tsls",
     "texlab",
+    "hls",
 })

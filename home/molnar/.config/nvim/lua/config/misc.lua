@@ -1,5 +1,4 @@
-vim.api.nvim_create_autocmd("TextYankPost", {
-    group = vim.api.nvim_create_augroup("UserTextYankPost", { clear = true }),
-    pattern = "*",
-    command = "silent! lua vim.highlight.on_yank({ timeout =  500 })",
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+    group = vim.api.nvim_create_augroup("UserHighlightOp", { clear = true }),
+    callback = function() vim.hl.hl_op({ timeout = 500 }) end,
 })

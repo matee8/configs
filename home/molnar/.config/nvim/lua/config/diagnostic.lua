@@ -2,7 +2,7 @@ vim.diagnostic.config({
     underline = false,
     signs = true,
     float = {
-        source = "always",
+        source = true,
     },
     severity_sort = true,
 })

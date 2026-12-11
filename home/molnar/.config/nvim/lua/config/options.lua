@@ -1,25 +1,25 @@
-local opt = vim.opt
+local opt = vim.o
 
 -- Appearance
-opt.termguicolors = true
 opt.cursorline = true
 opt.number = true
 opt.relativenumber = true
-opt.scrolloff = 30
+opt.scrolloff = 99
+opt.scrolloffpad = 1
 opt.signcolumn = "yes"
 opt.colorcolumn = "100"
 opt.pumheight = 10
 opt.pumwidth = 30
 opt.pumblend = 20
-opt.pumborder = 'single'
+opt.pumborder = "single"
 opt.list = true
 opt.splitright = true
 opt.splitbelow = true
-opt.shortmess:append("I")
-vim.wo.wrap = false
-vim.g.netrw_banner = 0
+vim.opt.shortmess:append("I")
+opt.wrap = false
 opt.statusline = "%=%t"
 opt.winborder = "single"
+vim.g.loaded_nvim_dir_plugin = 1
 
 -- Indentation
 opt.autoindent = true
@@ -37,11 +37,11 @@ opt.timeoutlen = 500
 opt.foldenable = true
 opt.foldlevel = 99
 opt.foldmethod = "expr"
-opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+opt.foldexpr = vim.treesitter.foldexpr
 
 -- Diff
-opt.diffopt:append("iwhite")
-opt.diffopt:append("linematch:60")
+vim.opt.diffopt:append({ "iwhite", "linematch:60" })
+vim.opt.clipboard:append(vim.env.SSH_TTY and "" or "unnamedplus")
 
 -- Saving
 opt.confirm = true
@@ -56,6 +56,5 @@ opt.smartcase = true
 
 -- Input / output
 opt.mouse = ""
-opt.vb = true
-opt.clipboard:append(vim.env.SSH_TTY and "" or "unnamedplus")
-vim.g.mapleader = vim.keycode("<space>")
+opt.visualbell = true
+vim.opt.clipboard:append(vim.env.SSH_TTY and "" or "unnamedplus")

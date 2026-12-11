@@ -123,3 +123,6 @@ application/vnd.appimage=wine.desktop
 application/x-dosexec=wine.desktop
 application/vnd.microsoft.portable-executable=wine.desktop
 inode/directory=firefox.desktop
+
+[Default Applications]
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop

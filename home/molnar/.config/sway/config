@@ -32,9 +32,11 @@ set $up k
 set $right l
 set $term foot
 set $browser firefox
-set $application_launcher fuzzel
 
 output * bg /home/molnar/Pictures/wallpapers/tree.jpg fill
+
+output "eDP-1" position 0 1080
+output "HDMI-A-1" position 1920 0
 
 input * {
     repeat_delay 300
@@ -66,7 +68,6 @@ xwayland enable
 
 bindsym $mod+Return exec $term
 bindsym $mod+B exec $browser
-bindsym $mod+D exec $application_launcher
 
 bindsym $mod+q kill
 

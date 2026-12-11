@@ -5,4 +5,5 @@
 #
 EDITOR=nvim -e
 VISUAL=nvim
+DIFFPROG=nvim
 LIBSEAT_BACKEND=logind
