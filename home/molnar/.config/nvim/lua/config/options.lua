@@ -41,7 +41,6 @@ opt.foldexpr = vim.treesitter.foldexpr
 
 -- Diff
 vim.opt.diffopt:append({ "iwhite", "linematch:60" })
-vim.opt.clipboard:append(vim.env.SSH_TTY and "" or "unnamedplus")
 
 -- Saving
 opt.confirm = true
