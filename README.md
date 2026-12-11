@@ -75,6 +75,7 @@ Packages marked *(AUR)* are not in the official repositories.
 - **Java**: jdk-openjdk
 - **JavaScript**: nodejs
 - **Lua**: lua, stylua
+- **OCaml**: opam
 - **Python**: python, uv, pyright, jupyter-notebook
 - **Rust**: rustup, cargo-llvm-cov, cargo-msrv
 - **LaTeX**: texlive (group), texlive-langeuropean, biber, texlab

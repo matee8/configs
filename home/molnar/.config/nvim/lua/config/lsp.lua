@@ -4,4 +4,5 @@ vim.lsp.enable({
     "rust-analyzer",
     "texlab",
     "hls",
+    "ocamllsp",
 })

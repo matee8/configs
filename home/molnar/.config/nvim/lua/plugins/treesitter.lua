@@ -15,6 +15,8 @@ require("nvim-treesitter").install({
     "rust",
     "sql",
     "vimdoc",
+    "ocaml",
+    "ocaml_interface",
 })
 
 vim.api.nvim_create_autocmd("FileType", {
