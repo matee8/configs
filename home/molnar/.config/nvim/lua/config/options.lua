@@ -19,7 +19,6 @@ vim.opt.shortmess:append("I")
 opt.wrap = false
 opt.statusline = "%=%t"
 opt.winborder = "single"
-vim.g.loaded_nvim_dir_plugin = 1
 
 -- Indentation
 opt.autoindent = true

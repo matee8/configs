@@ -1,5 +1,4 @@
 require("plugins.catppuccin")
 require("plugins.gitsigns")
-require("plugins.files")
 require("plugins.pick")
 require("plugins.treesitter")

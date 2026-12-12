@@ -44,3 +44,5 @@ set_keymap("n", "<leader>tt", "<cmd>tab term<cr>", {
 })
 
 set_keymap("t", "<Esc>", "<C-\\><C-n>")
+
+set_keymap("n", "<leader>ee", "<cmd>e %:p:h<cr>", { desc = "Open file's directory" })
