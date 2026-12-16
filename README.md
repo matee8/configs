@@ -138,7 +138,7 @@ hwclock --systohc
 locale-gen
 passwd --lock root
 xdg-user-dirs-update
-useradd -m -G wheel -G gamemode -G docker molnar
+useradd -m -G wheel,gamemode molnar
 passwd molnar
 ln -s ~/.config/mimeapps.list ~/.local/share/applications/mimeapps.list
 ```
