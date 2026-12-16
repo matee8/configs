@@ -34,7 +34,7 @@ bar:
                 - string: {text: " ", <<: *primary_font}
                 - string: {text: "{cpu}% "}
     - script:
-        path: /home/molnar/.local/bin/yambar-temperature
+        path: /home/sof/.local/bin/yambar-temperature
         content:
           - string: {text: " ", <<: *primary_font}
           - string: {text: "{temperature} °C"}
