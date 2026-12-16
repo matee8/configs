@@ -25,7 +25,7 @@ Packages marked *(AUR)* are not in the official repositories.
 - **Bluetooth**: bluez, bluez-utils
 - **Audio**: pipewire, pipewire-alsa, pipewire-pulse, wireplumber
 - **Graphics**: mesa, lib32-mesa, vulkan-radeon
-- **Utilities**: brightnessctl
+- **Utilities**: brightnessctl, power-profiles-daemon
 
 ## Networking
 
@@ -99,6 +99,7 @@ installed packages are listed.
 ### Core System
 
 - **getty@.service** - Terminal getty (login prompts)
+- **power-profiles-daemon.service** - Power profile switching (set on AC plug/unplug by udev)
 
 ### Network
 
