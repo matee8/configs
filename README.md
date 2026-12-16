@@ -23,7 +23,7 @@ Packages marked *(AUR)* are not in the official repositories.
 ## Hardware Support
 
 - **Bluetooth**: bluez, bluez-utils
-- **Audio**: pipewire, pipewire-pulse, wireplumber
+- **Audio**: pipewire, pipewire-alsa, pipewire-pulse, wireplumber
 - **Graphics**: mesa, lib32-mesa, vulkan-radeon
 - **Utilities**: brightnessctl
 
@@ -52,6 +52,7 @@ Packages marked *(AUR)* are not in the official repositories.
 - **Browser**: firefox
 - **File Management**: atool, unrar, zip, unzip, ntfs-3g, e2fsprogs, exfatprogs, dosfstools
 - **Screenshots/Clipboard**: grim, slurp, wl-clipboard
+- **Security**: firejail
 
 ## Gaming
 
