@@ -23,7 +23,7 @@ alias chown="chown --preserve-root"
 alias chmod="chmod --preserve-root"
 alias chgrp="chgrp --preserve-root"
 alias df="df -h"
-# alias du="du -shc"
+alias du="du -shc"
 alias dmesg="dmesg -HL"
 export LESS='-R --use-color -Dd+r$Du+b$'
 
