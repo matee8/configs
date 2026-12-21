@@ -101,6 +101,7 @@ installed packages are listed.
 
 - **getty@.service** - Terminal getty (login prompts)
 - **power-profiles-daemon.service** - Power profile switching (set on AC plug/unplug by udev)
+- **systemd-boot-update.service** - Update systemd-boot in the ESP on boot
 
 ### Network
 
@@ -114,6 +115,7 @@ installed packages are listed.
 - **fstrim.timer** - SSD TRIM optimization
 - **paccache.timer** - Pacman cache cleaning
 - **reflector.timer** - Mirror list updating
+- **fwupd-refresh.timer** - Firmware metadata refresh
 
 ### Systemd Infrastructure
 
