@@ -18,7 +18,7 @@ Packages marked *(AUR)* are not in the official repositories.
 ## System Core
 
 - **Kernel & Firmware**: linux, linux-firmware, amd-ucode, sof-firmware, wireless-regdb, fwupd
-- **Base System**: base, base-devel, polkit, systemd-resolvconf, zram-generator
+- **Base System**: base, base-devel, polkit, zram-generator
 
 ## Hardware Support
 
