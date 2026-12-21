@@ -1,19 +1,27 @@
 {
+  "model": "opus",
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true
   },
-  "model": "opus",
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
   "spinnerTipsEnabled": false,
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "medium"
     }
   },
+  "autoMemoryEnabled": false,
   "theme": "dark",
   "editorMode": "vim",
   "autoContinueAtUsageLimit": false,
   "remoteControlAtStartup": true,
-  "autoMemoryEnabled": false,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true
 }
