@@ -140,8 +140,8 @@ hwclock --systohc
 locale-gen
 passwd --lock root
 xdg-user-dirs-update
-useradd -m -G wheel,gamemode sof
-passwd sof
+useradd -m -G wheel,gamemode sofie
+passwd sofie
 ln -s ~/.config/mimeapps.list ~/.local/share/applications/mimeapps.list
 ```
 

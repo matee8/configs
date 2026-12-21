@@ -33,7 +33,7 @@ set $right l
 set $term foot
 set $browser firefox
 
-output * bg /home/sof/Pictures/wallpapers/tree.jpg fill
+output * bg /home/sofie/Pictures/wallpapers/tree.jpg fill
 
 output "eDP-1" position 0 1080
 output "HDMI-A-1" position 1920 0
