@@ -91,6 +91,7 @@ installed packages are listed.
 - **rustup toolchains**: stable, nightly
 - **rustup components**: cargo, clippy, llvm-tools, rust-analyzer, rust-docs, rust-src, rust-std, rustc, rustfmt
 - **cargo install**: cargo-hack, cargo-minimal-versions, rust-code-analysis-cli
+- **cabal install**: hlint, ormolu
 
 # Enabled services
 
