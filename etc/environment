@@ -3,7 +3,7 @@
 #
 # Syntax: simple "KEY=VAL" pairs on separate lines
 #
-EDITOR=nvim -e
+EDITOR=nvim
 VISUAL=nvim
-DIFFPROG=nvim
+DIFFPROG=nvim -d
 LIBSEAT_BACKEND=logind
