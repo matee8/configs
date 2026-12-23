@@ -1,4 +1,0 @@
-interface:
-  display_name: "Python Task Starter"
-  short_description: "Explore a Python task and build its implementation plan"
-  default_prompt: "Use $python-task-starter with this Jira task: <issue key, URL, or pasted task text>."

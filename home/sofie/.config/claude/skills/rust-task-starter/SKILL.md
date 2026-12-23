@@ -5,12 +5,12 @@ description: Explore an existing Rust repository against a Jira task or pasted r
 
 # Rust Task Starter
 
-Follow the [task workflow](../shared/task-workflow.md), with `TASK` being the text after `$rust-task-starter`. This file adds the Rust-specific items for each step.
+Follow the [task workflow](../shared/task-workflow.md), with `TASK` being the text after `/rust-task-starter`. This file adds the Rust-specific items for each step.
 
 ```text
-$rust-task-starter PROJ-123
-$rust-task-starter https://jira.example.com/browse/PROJ-123
-$rust-task-starter Add batch execution support with the following acceptance criteria: ...
+/rust-task-starter PROJ-123
+/rust-task-starter https://jira.example.com/browse/PROJ-123
+/rust-task-starter Add batch execution support with the following acceptance criteria: ...
 ```
 
 ## 1. Investigate

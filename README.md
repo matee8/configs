@@ -66,8 +66,8 @@ Packages marked *(AUR)* are not in the official repositories.
 - **Debugging/Profiling**: valgrind, gdb, perf
 - **Containerization**: docker, docker-compose
 - **Editor**: neovim, tree-sitter-cli
-- **AI Assistants**: claude-code *(AUR)*, openai-codex, aichat
-- **Utilities**: man-db, man-pages, sqlite
+- **AI Assistants**: claude-code *(AUR)*
+- **Utilities**: man-db, man-pages, ripgrep, sqlite
 
 ## Language Support
 

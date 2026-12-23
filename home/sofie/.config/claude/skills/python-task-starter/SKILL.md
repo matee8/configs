@@ -5,12 +5,12 @@ description: Explore an existing Python repository against a Jira task or pasted
 
 # Python Task Starter
 
-Follow the [task workflow](../shared/task-workflow.md), with `TASK` being the text after `$python-task-starter`. This file adds the Python-specific items for each step.
+Follow the [task workflow](../shared/task-workflow.md), with `TASK` being the text after `/python-task-starter`. This file adds the Python-specific items for each step.
 
 ```text
-$python-task-starter PROJ-123
-$python-task-starter https://jira.example.com/browse/PROJ-123
-$python-task-starter Add batch export support with the following acceptance criteria: ...
+/python-task-starter PROJ-123
+/python-task-starter https://jira.example.com/browse/PROJ-123
+/python-task-starter Add batch export support with the following acceptance criteria: ...
 ```
 
 ## 1. Investigate

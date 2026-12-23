@@ -104,7 +104,7 @@ Core principles outrank rest. Doubt? Pick simpler design that solves today's pro
 
 ## Skills
 
-Global skills live in `$CLAUDE_CONFIG_DIR/skills/`, project-independent. `$CODEX_HOME/skills/` links to same skills. Invoke skill before work it covers. Create or change skills only on request, with `skill-creator` when available.
+Global skills live in `$CLAUDE_CONFIG_DIR/skills/`, project-independent. Invoke skill before work it covers. Create or change skills only on request, with `skill-creator` when available.
 
 | Skill | Use |
 |---|---|
