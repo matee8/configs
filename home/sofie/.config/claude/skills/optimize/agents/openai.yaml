@@ -1,0 +1,4 @@
+interface:
+  display_name: "Optimize"
+  short_description: "Benchmark code and find measured optimizations"
+  default_prompt: "Use $optimize to benchmark this code and find optimizations: <file, function, or command>."

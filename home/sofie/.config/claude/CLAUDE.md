@@ -109,5 +109,7 @@ Global skills live in `$CLAUDE_CONFIG_DIR/skills/`, project-independent. `$CODEX
 | Skill | Use |
 |---|---|
 | `caveman-commit` | Writing commit message. Outputs message only; never stages or commits |
+| `code-retrospective` | Reviewing finished work or codebase against *Code principles*. Report only; never edits |
+| `optimize` | Benchmarking, comparing speed, finding measured optimizations |
 | `python-task-starter` | Planning Python task before implementation (*Task workflow*, Python detail) |
 | `rust-task-starter` | Planning Rust task before implementation (*Task workflow*, Rust detail) |

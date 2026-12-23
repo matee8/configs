@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Retrospective"
+  short_description: "Review finished work against the coding principles"
+  default_prompt: "Use $code-retrospective to review this work: <file, branch, or whole codebase>."
