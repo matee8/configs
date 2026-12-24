@@ -27,5 +27,19 @@
   "autoContinueAtUsageLimit": false,
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.config/claude/hooks/git-guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
 }
