@@ -14,7 +14,7 @@ Use the scope given. Without one, review the work of the current session or bran
 ## 2. Load the Standards
 
 - Read the [code philosophy](../shared/code-philosophy.md).
-- Read the language's philosophy when one exists: [Python](../python-task-starter/references/python-philosophy.md) or [Rust](../rust-task-starter/references/rust-philosophy.md).
+- Read the language's philosophy when one exists, at `../<language>-task-starter/references/<language>-philosophy.md`.
 - Read the repository's instructions, and the task or plan behind the work when available. Documented project decisions outrank general taste.
 
 ## 3. Review
