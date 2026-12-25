@@ -1,0 +1,9 @@
+#!/usr/bin/sh
+
+while true; do
+    echo -n "temperature|float|"
+    # "CPU" on the personal laptop, "Package id 0" on the work laptop
+    sensors | grep -m1 -oP '^(CPU|Package id 0):\s*\+\K[0-9.]+'
+    echo ""
+    sleep 1
+done

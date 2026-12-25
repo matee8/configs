@@ -1,15 +1,37 @@
 # configs
 
-Personal system-wide and user-specific configuration files for Arch Linux.
+System-wide and user-specific configuration files for my Arch Linux laptops.
 
 ![Screenshot](assets/screenshot.png)
 
 # Quick Links
 
+- [Layout](#layout)
 - [Packages](#packages)
 - [Enabled services](#enabled-services)
 - [Setup commands](#setup-commands)
 - [Manual setup](#manual-setup)
+
+# Layout
+
+- `laptops/` - shared by both laptops
+- `hosts/personal/`, `hosts/work/` - only on that laptop, or its own version of a shared file
+
+In each of them, `home/` is the home directory, and `etc/` and `boot/` are the
+system directories. A file in `hosts/` wins over the same path in `laptops/`.
+
+`sync.sh` compares a machine with the repo. It needs the machine's name once:
+
+```bash
+echo personal > ~/.config/configs-host   # or: work
+./sync.sh          # show what differs, and which side changed
+./sync.sh pull     # copy live changes into the repo
+./sync.sh apply    # copy repo changes to this machine, asking for each file
+```
+
+Run it with `sudo` to include root-only files. `apply` writes `/etc` only with
+`sudo` and the home directory only without it. It never writes `/boot`,
+`/etc/fstab` or `/etc/sudoers.d`: change those by hand.
 
 # Packages
 
@@ -17,15 +39,15 @@ Packages marked *(AUR)* are not in the official repositories.
 
 ## System Core
 
-- **Kernel & Firmware**: linux, linux-firmware, amd-ucode, sof-firmware, wireless-regdb, fwupd
+- **Kernel & Firmware**: linux, linux-firmware, sof-firmware, wireless-regdb, fwupd
 - **Base System**: base, base-devel, polkit, zram-generator
 
 ## Hardware Support
 
 - **Bluetooth**: bluez, bluez-utils
 - **Audio**: pipewire, pipewire-alsa, pipewire-pulse, wireplumber
-- **Graphics**: mesa, lib32-mesa, vulkan-radeon
-- **Utilities**: brightnessctl, power-profiles-daemon
+- **Graphics**: mesa, lib32-mesa
+- **Utilities**: brightnessctl
 
 ## Networking
 
@@ -43,7 +65,7 @@ Packages marked *(AUR)* are not in the official repositories.
 
 - **Emulator**: foot
 - **Shell Enhancements**: bash-completion, fzf, zoxide
-- **System Monitoring**: btop, fastfetch, hyfetch
+- **System Monitoring**: btop, fastfetch
 - **pacman Utilities**: pacutils, pacman-contrib, reflector
 - **Multiplexer**: tmux
 
@@ -52,7 +74,6 @@ Packages marked *(AUR)* are not in the official repositories.
 - **Browser**: firefox
 - **File Management**: atool, unrar, zip, unzip, ntfs-3g, e2fsprogs, exfatprogs, dosfstools
 - **Screenshots/Clipboard**: grim, slurp, wl-clipboard
-- **Security**: firejail
 
 ## Gaming
 
@@ -72,16 +93,22 @@ Packages marked *(AUR)* are not in the official repositories.
 ## Language Support
 
 - **C/C++**: clang
-- **Haskell**: ghcup-hs-bin *(AUR)*
 - **Java**: jdk-openjdk
 - **JavaScript**: nodejs
 - **Lua**: lua, stylua
-- **OCaml**: opam
 - **Python**: python, uv, pyright, jupyter-notebook
+
+## Only on personal
+
+- **Hardware**: amd-ucode, vulkan-radeon, power-profiles-daemon
+- **System Monitoring**: hyfetch
+- **Security**: firejail
+- **Haskell**: ghcup-hs-bin *(AUR)*
+- **OCaml**: opam
 - **Rust**: rustup, cargo-llvm-cov, cargo-msrv
 - **LaTeX**: texlive (group), texlive-langeuropean, biber, texlab
 
-## Other package managers
+### Other package managers
 
 Installed outside pacman, into the user's home directory. Only explicitly
 installed packages are listed.
@@ -93,6 +120,14 @@ installed packages are listed.
 - **cargo install**: cargo-hack, cargo-minimal-versions, rust-code-analysis-cli
 - **cabal install**: hlint, ormolu
 
+## Only on work
+
+- **Hardware**: asusctl, intel-ucode, intel-media-driver, vulkan-intel, lib32-vulkan-intel, upower
+- **NVIDIA**: nvidia-open, nvidia-utils, lib32-nvidia-utils, cuda
+- **Audio**: rtkit
+- **Gaming**: heroic-games-launcher-bin *(AUR)*
+- **Utilities**: texinfo
+
 # Enabled services
 
 ## System Services (system level)
@@ -100,7 +135,6 @@ installed packages are listed.
 ### Core System
 
 - **getty@.service** - Terminal getty (login prompts)
-- **power-profiles-daemon.service** - Power profile switching (set on AC plug/unplug by udev)
 - **systemd-boot-update.service** - Update systemd-boot in the ESP on boot
 
 ### Network
@@ -121,6 +155,15 @@ installed packages are listed.
 
 - **systemd-resolved-monitor.socket** / **systemd-resolved-varlink.socket** - DNS resolver sockets
 - **systemd-userdbd.socket** - User database service socket
+
+### Only on personal
+
+- **power-profiles-daemon.service** - Power profile switching (set on AC plug/unplug by udev)
+
+### Only on work
+
+- **nvidia-suspend.service** / **nvidia-hibernate.service** / **nvidia-resume.service** - NVIDIA suspend support
+- **upower.service** - Battery and power status
 
 ## User Services (--user level)
 

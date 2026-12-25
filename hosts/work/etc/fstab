@@ -1,0 +1,13 @@
+# Static information about the filesystems.
+# See fstab(5) for details.
+
+# <file system> <dir> <type> <options> <dump> <pass>
+# /dev/nvme0n1p3 LABEL=root
+UUID=22e89874-1deb-4c7e-99b5-c643edc08deb	/         	ext4      	rw,relatime	0 1
+
+# /dev/nvme0n1p1
+UUID=A19A-D699      	/boot     	vfat      	rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro	0 2
+
+# /dev/nvme0n1p2 LABEL=swap
+UUID=9f17d048-fa93-48c9-bc7b-064c0e336474	none      	swap      	defaults  	0 0
+

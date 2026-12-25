@@ -1,0 +1,128 @@
+primary: &primary F5C2E7FF
+primary_font: &primary_font
+  foreground: *primary
+  font: Hack Nerd Font:style=Bold:size=19
+
+
+bar:
+  height: 50
+  spacing: 15
+  margin: 10
+  location: top
+  font: Hack Nerd Font Mono:style=Bold:size=19
+  foreground: CDD6F4FF
+  background: 11111BFF
+  border:
+    bottom-width: 3
+    color: *primary
+  left:
+    - i3:
+        content:
+          "":
+            map:
+              default: {string: {text: "{name}", margin: 5}}
+              conditions:
+                state == focused:
+                  string: {text: "{name}", margin: 5, <<: *primary_font}
+  right:
+    - cpu:
+        poll-interval: 1000
+        content:
+          map:
+            conditions:
+              id < 0:
+                - string: {text: " ", <<: *primary_font}
+                - string: {text: "{cpu}% "}
+    - script:
+        path: /home/sofie/.local/bin/yambar-temperature
+        content:
+          - string: {text: " ", <<: *primary_font}
+          - string: {text: "{temperature} °C"}
+    - mem:
+        poll-interval: 1000
+        content:
+          - string: {text: " ", <<: *primary_font}
+          - string: {text: "{used:mb} MB / {total:gb} GB ({free:gb} GB)"}
+    - disk-io:
+        poll-interval: 1000
+        content:
+          map:
+            conditions:
+              device == Total:
+                list:
+                  items:
+                    - string: {text: " ", <<: *primary_font}
+                    - string: {text: "R: "}
+                    - map:
+                        default: {string: {text: "{read_speed} B/s"}}
+                        conditions:
+                          read_speed > 1073741824:
+                            string: {text: "{read_speed:gib} GB/s"}
+                          read_speed > 1048576:
+                            string: {text: "{read_speed:mib} MB/s"}
+                          read_speed > 1024:
+                            string: {text: "{read_speed:kib} KB/s"}
+                    - string: {text: " W: "}
+                    - map:
+                        default: {string: {text: "{write_speed} B/s"}}
+                        conditions:
+                          write_speed > 1073741824:
+                            string: {text: "{write_speed:gib} GB/s"}
+                          write_speed > 1048576:
+                            string: {text: "{write_speed:mib} MB/s"}
+                          write_speed > 1024:
+                            string: {text: "{write_speed:kib} KB/s"}
+    - network:
+        poll-interval: 1000
+        content:
+          map:
+            conditions:
+              name == "wlan0" && state == "up":
+                - string: {text: "󰖩 ", <<: *primary_font}
+                - string: {text: "{quality}% DL {dl-speed:mb} MB/s UL {ul-speed:mb} MB/s"}
+              name == "wlan0":
+                - string: {text: "󰖩 ", <<: *primary_font}
+                - string: {text: "{state}"}
+    - pipewire:
+        content:
+          - map:
+              conditions:
+                type == "sink":
+                  map:
+                    conditions:
+                      ~muted:
+                        - string: {text: " ", <<: *primary_font}
+                        - string: {text: "{linear_volume}%"}
+                      muted:
+                        - string: {text: " ", <<: *primary_font}
+                        - string: {text: "mute"}
+                type == "source":
+                  map:
+                    conditions:
+                      ~muted:
+                        - string: {text: "  ", <<: *primary_font}
+                        - string: {text: "{linear_volume}%"}
+                      muted:
+                        - string: {text: "  ", <<: *primary_font}
+                        - string: {text: "mute"}
+    - backlight:
+        name: nvidia_wmi_ec_backlight
+        content:
+          - string: {text: "󰃠 ", <<: *primary_font}
+          - string: {text: "{percent}%"}
+    - battery:
+        name: BAT0
+        poll-interval: 30000
+        content:
+          - string: {text: " ", <<: *primary_font}
+          - string: {text: "{capacity}% ({estimate}) "}
+    - clock:
+        date-format: "%Y.%m.%d"
+        content:
+          - string: {text: " ", <<: *primary_font}
+          - string: {text: "{date}"}
+    - clock:
+        time-format: "%H:%M"
+        content:
+          - string: {text: "󰥔 ", <<: *primary_font}
+          - string: {text: "{time}"}

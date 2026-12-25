@@ -1,0 +1,21 @@
+[credential]
+    helper = store
+[user]
+    email = graves-bluff-pesky@duck.com
+    name = matee8
+[pull]
+    rebase = false
+[init]
+    defaultBranch = main
+[color]
+    ui = true
+[alias]
+    c = commit
+    s = status
+    p = push
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
+[include]
+    path = host

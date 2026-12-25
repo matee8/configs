@@ -1,0 +1,4 @@
+#!/usr/bin/bash
+
+export WLR_DRM_DEVICES=/dev/dri/card1
+exec sway
