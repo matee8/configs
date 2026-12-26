@@ -13,7 +13,7 @@ import shlex
 import sys
 
 READ_ONLY = set(
-    "blame cat-file check-attr check-ignore cherry count-objects describe diff "
+    "archive blame cat-file check-attr check-ignore cherry count-objects describe diff "
     "diff-files diff-index diff-tree for-each-ref grep help log ls-files ls-remote "
     "ls-tree merge-base name-rev range-diff rev-list rev-parse shortlog show "
     "show-branch show-ref status var verify-commit verify-tag version whatchanged".split()
@@ -28,6 +28,9 @@ READ_ONLY_ACTIONS = {
     "worktree": {"list"},
 }
 GH_READ_ONLY = {"checks", "diff", "list", "status", "view", "watch"}
+# Options that send data or change the method, and ones that print the token.
+GH_API_WRITE = re.compile(r"-[a-zA-Z]*[XfF]|--(method|field|raw-field|input)\b")
+GH_SHOW_TOKEN = re.compile(r"-[a-z]*t|--show-token\b")
 LIST_OPTION = re.compile(
     r"-[alrvi]+|-n\d*|--(all|remotes|verbose|show-current|sort|format|column|color|"
     r"no-color|ignore-case|list|(no-)?contains|(no-)?merged|points-at)(=.*)?"
@@ -66,7 +69,16 @@ def git_is_read_only(args):
 
 
 def gh_is_read_only(args):
+    args = list(args)
+    for i, arg in enumerate(args):
+        if arg in {"-R", "--repo"}:  # Its value could be mistaken for the action.
+            del args[i : i + 2]
+            break
     words = [a for a in args if not a.startswith("-")]
+    if words[:1] == ["api"]:
+        return not any(GH_API_WRITE.match(a) for a in args)
+    if words[:2] == ["auth", "status"]:
+        return not any(GH_SHOW_TOKEN.match(a) for a in args)
     return not words or words[0] in {"search", "status"} or bool(GH_READ_ONLY & set(words[1:2]))
 
 
