@@ -103,6 +103,7 @@ Packages marked *(AUR)* are not in the official repositories.
 - **Hardware**: amd-ucode, vulkan-radeon, power-profiles-daemon
 - **System Monitoring**: hyfetch
 - **Security**: firejail
+- **Version Control**: github-cli
 - **Haskell**: ghcup-hs-bin *(AUR)*
 - **OCaml**: opam
 - **Rust**: rustup, cargo-llvm-cov, cargo-msrv
