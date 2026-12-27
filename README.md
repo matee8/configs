@@ -152,6 +152,7 @@ installed packages are listed.
 
 - **nvidia-suspend.service** / **nvidia-hibernate.service** / **nvidia-resume.service** - NVIDIA suspend support
 - **upower.service** - Battery and power status
+- **sshd.service** - SSH server, for logins from the personal laptop
 
 ## User Services (--user level)
 
@@ -179,6 +180,17 @@ ln -s ~/.config/mimeapps.list ~/.local/share/applications/mimeapps.list
 ```
 
 # Manual setup
+
+## asusd (only on work)
+
+asusd keeps these in `/etc/asusd/asusd.ron`, which it rewrites on every boot.
+
+```bash
+asusctl battery limit 80
+asusctl profile set --ac Performance
+asusctl profile set --battery Quiet
+asusctl armoury set boot_sound 0
+```
 
 ## Firefox
 
