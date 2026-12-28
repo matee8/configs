@@ -21,6 +21,7 @@
     }
   },
   "awaySummaryEnabled": false,
+  "cleanupPeriodDays": 365,
   "autoMemoryEnabled": false,
   "theme": "dark",
   "editorMode": "vim",
