@@ -1,6 +1,6 @@
 ---
 name: optimize
-description: Measure program performance and find optimizations backed by measurements. Use for benchmarking, comparing the speed or memory use of implementations, writing or fixing a benchmark script, explaining why code is slow, or making it faster, including short requests such as "benchmark this", "is this faster?", or "can we optimize this further?". Do not use for scoring model quality on evaluation datasets.
+description: Measure program performance and find optimizations backed by measurements. Use for benchmarking, comparing the speed or memory use of implementations, writing or fixing a benchmark script, explaining why code is slow, or making it faster, including short requests such as "benchmark this", "is this faster?", "can we optimize this further?", or "hunt for performance wins" across a whole project. Do not use for scoring model quality on evaluation datasets.
 ---
 
 # Optimize
@@ -14,6 +14,7 @@ Measure first, change one thing at a time, and keep only what the numbers suppor
 | Benchmark, compare, or explain | Measure and report. Leave the source unchanged. |
 | Suggest optimizations | Profile, then rank the ideas. Test them in a scratch copy, not in the working tree. |
 | Optimize or make faster | Apply the changes that measurably help, within the constraints given. |
+| Hunt for wins across a project | Follow [Win Hunt](#win-hunt). Leave the source unchanged. |
 
 Respect stated constraints, such as keeping the algorithm, avoiding `unsafe`, or adding no dependencies. If the best option breaks one, describe it instead of applying it.
 
@@ -52,3 +53,17 @@ Lead with the answer, then a table:
 |---|---|---|---|---|
 
 Below it, state what was timed, cold or warm, the input, and the commands to reproduce it. Separate measured results from explanations that were not tested. List rejected ideas in one line each, so they are not tried again.
+
+## Win Hunt
+
+A search of the whole project for large performance wins, in rounds. The steps above still apply to every measurement.
+
+1. **Baseline.** Find the workloads that matter to users: the main commands, startup, and the largest realistic input. If they are unclear, ask. Measure time and peak memory, and profile each one. The share of time a part takes limits what fixing it can save.
+2. **Look for ideas.** Give subagents, at most 6 at a time, different areas, such as algorithms, input and output, memory, startup, concurrency, and dependencies. Give them the profiles. They only read, and return ideas with the location, the reason, and the expected saving. They do not run builds or benchmarks, which would disturb each other.
+3. **Test.** Merge duplicates, rank the ideas by expected saving, and test the promising ones in scratch copies, one at a time.
+4. **Challenge.** Give each measured win to a different subagent, told to prove it wrong: an unfair measurement, different output, unrealistic input, or a case that gets slower. Run the checks it asks for yourself. Keep only the wins that survive.
+5. **Report the round,** then ask before starting another. Give the next round the ideas already tried, so that it looks elsewhere. After two rounds in a row without a new win, recommend stopping.
+
+A win is any gain clearly above the noise and worth its added complexity. Mark those of 10x or more, and say whether that is for the whole workload or only one part. Finding none is a valid result: never stretch a number to report one.
+
+Rank the wins in the report by the time or memory saved on the whole workload, each with its risk (high, medium, or low). Keep them independent, so that each can be applied and committed alone, and say which ones overlap. End by asking which to apply.
